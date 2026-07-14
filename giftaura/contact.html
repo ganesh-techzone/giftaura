@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — GiftAura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start;}
+  .contact-info-item{display:flex; gap:14px; margin-bottom:22px;}
+  .contact-info-item .ic{width:40px; height:40px; border-radius:50%; background:rgba(184,147,90,.15); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  @media(max-width:840px){ .contact-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body data-theme="light">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="container page-head">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Contact</div>
+    <h1>Get in Touch</h1>
+  </div>
+
+  <section style="padding-top:0;">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <p style="opacity:.8; line-height:1.8; margin-bottom:28px;">Questions about an order, a bulk corporate gifting request, or just want to say hello? We usually reply within one business day.</p>
+        <div class="contact-info-item"><div class="ic">📞</div><div><strong>Phone</strong><div style="opacity:.7; font-size:.9rem;">+91 98765 43210</div></div></div>
+        <div class="contact-info-item"><div class="ic">✉️</div><div><strong>Email</strong><div style="opacity:.7; font-size:.9rem;">hello@giftaura.com</div></div></div>
+        <div class="contact-info-item"><div class="ic">📍</div><div><strong>Studio</strong><div style="opacity:.7; font-size:.9rem;">Baner Road, Pune, Maharashtra, India</div></div></div>
+        <div class="contact-info-item"><div class="ic">🕐</div><div><strong>Hours</strong><div style="opacity:.7; font-size:.9rem;">Mon–Sat, 9am–8pm IST</div></div></div>
+      </div>
+
+      <div class="summary-card reveal">
+        <h3 style="margin-bottom:18px;">Send us a message</h3>
+        <form id="contactForm">
+          <div class="form-field">
+            <label>Name</label>
+            <input type="text" id="cName" required>
+            <div class="form-error">Please enter your name.</div>
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" id="cEmail" required>
+            <div class="form-error">Please enter a valid email.</div>
+          </div>
+          <div class="form-field">
+            <label>Subject</label>
+            <select id="cSubject">
+              <option>Order Support</option>
+              <option>Corporate Gifting</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Message</label>
+            <textarea id="cMessage" rows="4" required></textarea>
+            <div class="form-error">Please enter a message.</div>
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+GA.init('contact.html');
+document.getElementById('contactForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const nameOk = GA.validateField(document.getElementById('cName'), GA.notEmpty);
+  const emailOk = GA.validateField(document.getElementById('cEmail'), GA.isEmail);
+  const msgOk = GA.validateField(document.getElementById('cMessage'), GA.notEmpty);
+  if(!(nameOk && emailOk && msgOk)) return;
+  GA.toast("Message sent — we'll get back to you soon.");
+  e.target.reset();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — GiftAura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-theme="light">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="container page-head">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Blog</div>
+    <h1>Gifting Ideas &amp; Guides</h1>
+  </div>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+GA.init('blog.html');
+document.getElementById('blogGrid').innerHTML = GA.BLOG_POSTS.map(b=>`
+  <a href="#" class="blog-card reveal">
+    <img src="${GA.unsplash(b.img,500)}" alt="${b.title}" loading="lazy">
+    <div class="blog-info">
+      <div class="blog-tag">${b.tag}</div>
+      <h3>${b.title}</h3>
+      <p>${b.excerpt}</p>
+      <div class="blog-meta">${b.date}</div>
+    </div>
+  </a>
+`).join('');
+</script>
+</body>
+</html>

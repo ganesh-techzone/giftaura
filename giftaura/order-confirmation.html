@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — GiftAura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-theme="light">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <section>
+    <div class="container-narrow" style="text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:linear-gradient(135deg,var(--gold-light),var(--gold)); display:flex; align-items:center; justify-content:center; margin:0 auto 22px; font-size:2rem;">✓</div>
+      <span class="eyebrow">Thank You</span>
+      <h1 style="font-size:2rem; margin:12px 0;">Your order is confirmed</h1>
+      <p style="opacity:.75; margin-bottom:30px;" id="orderMsg">We're wrapping your gift now.</p>
+      <div class="summary-card" style="text-align:left;" id="orderDetails"></div>
+      <div style="margin-top:30px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="account.html" class="btn btn-outline">View My Orders</a>
+        <a href="shop.html" class="btn btn-gold">Continue Shopping</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+GA.init('cart.html');
+const params = new URLSearchParams(window.location.search);
+const orderId = params.get('id');
+const orders = GA.getOrders();
+const order = orders.find(o=>o.id===orderId) || orders[0];
+
+if(order){
+  document.getElementById('orderMsg').textContent = `Order ${order.id} placed on ${order.date}. A confirmation has been "sent" to your email.`;
+  document.getElementById('orderDetails').innerHTML = `
+    <h3 style="margin-bottom:16px;">Order Details</h3>
+    ${order.items.map(i=>`<div class="summary-row"><span>${i.name} × ${i.qty}</span><span>₹${(i.price*i.qty).toLocaleString('en-IN')}</span></div>`).join('')}
+    <div class="summary-row total"><span>Total Paid</span><span>₹${order.total.toLocaleString('en-IN')}</span></div>
+  `;
+} else {
+  document.getElementById('orderMsg').textContent = 'We could not find that order — check your account page for order history.';
+  document.getElementById('orderDetails').innerHTML = '';
+}
+</script>
+</body>
+</html>

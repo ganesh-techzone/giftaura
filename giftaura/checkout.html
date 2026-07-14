@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — GiftAura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-theme="light">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="container page-head">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</div>
+    <h1>Checkout</h1>
+  </div>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="checkout-steps">
+        <div class="active">1. Shipping</div>
+        <div class="active">2. Payment</div>
+        <div>3. Confirmation</div>
+      </div>
+
+      <div id="checkoutContainer" class="cart-layout"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+GA.init('cart.html');
+
+const lines = GA.cartLines();
+const totals = GA.cartTotals();
+const user = GA.getUser();
+const container = document.getElementById('checkoutContainer');
+
+if(lines.length===0){
+  container.outerHTML = `
+    <div class="empty-state">
+      <p>Your cart is empty — add a gift before checking out.</p>
+      <a href="shop.html" class="btn btn-gold">Continue Shopping</a>
+    </div>`;
+} else {
+  container.innerHTML = `
+    <div>
+      <div class="summary-card" style="margin-bottom:24px;">
+        <h3 style="margin-bottom:18px;">Shipping Details</h3>
+        <form id="checkoutForm">
+          <div class="form-field">
+            <label>Full Name</label>
+            <input type="text" id="ckName" value="${user?user.name:''}" required>
+            <div class="form-error">Please enter your name.</div>
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" id="ckEmail" value="${user?user.email:''}" required>
+            <div class="form-error">Please enter a valid email.</div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label>Phone</label>
+              <input type="tel" id="ckPhone" required>
+              <div class="form-error">Please enter a phone number.</div>
+            </div>
+            <div class="form-field">
+              <label>Pincode</label>
+              <input type="text" id="ckPincode" required>
+              <div class="form-error">Please enter a pincode.</div>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Delivery Address</label>
+            <textarea id="ckAddress" rows="3" required></textarea>
+            <div class="form-error">Please enter your address.</div>
+          </div>
+
+          <h3 style="margin:26px 0 14px;">Payment Method</h3>
+          <div class="pay-options" id="payOptions">
+            <label class="pay-option selected"><input type="radio" name="pay" value="card" checked> Credit / Debit Card</label>
+            <label class="pay-option"><input type="radio" name="pay" value="upi"> UPI (Razorpay)</label>
+            <label class="pay-option"><input type="radio" name="pay" value="cod"> Cash on Delivery</label>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block" style="margin-top:26px;">Place Order — ₹${totals.total.toLocaleString('en-IN')}</button>
+        </form>
+      </div>
+    </div>
+    <div class="summary-card">
+      <h3 style="margin-bottom:18px;">Order Summary</h3>
+      ${lines.map(l=>`<div class="summary-row"><span>${l.product.name} × ${l.qty}</span><span>₹${(l.product.price*l.qty).toLocaleString('en-IN')}</span></div>`).join('')}
+      <div class="summary-row"><span>Subtotal</span><span>₹${totals.subtotal.toLocaleString('en-IN')}</span></div>
+      ${totals.discount>0?`<div class="summary-row" style="color:var(--success);"><span>Discount</span><span>−₹${totals.discount.toLocaleString('en-IN')}</span></div>`:''}
+      <div class="summary-row"><span>Shipping</span><span>${totals.shipping===0?'Free':'₹'+totals.shipping}</span></div>
+      <div class="summary-row"><span>Tax</span><span>₹${totals.tax.toLocaleString('en-IN')}</span></div>
+      <div class="summary-row total"><span>Total</span><span>₹${totals.total.toLocaleString('en-IN')}</span></div>
+    </div>
+  `;
+
+  document.querySelectorAll('.pay-option').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      document.querySelectorAll('.pay-option').forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+      opt.querySelector('input').checked = true;
+    });
+  });
+
+  document.getElementById('checkoutForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const nameOk = GA.validateField(document.getElementById('ckName'), GA.notEmpty);
+    const emailOk = GA.validateField(document.getElementById('ckEmail'), GA.isEmail);
+    const phoneOk = GA.validateField(document.getElementById('ckPhone'), v=>v.trim().length>=7);
+    const pinOk = GA.validateField(document.getElementById('ckPincode'), v=>v.trim().length>=4);
+    const addrOk = GA.validateField(document.getElementById('ckAddress'), GA.notEmpty);
+    if(!(nameOk && emailOk && phoneOk && pinOk && addrOk)){
+      GA.toast('Please fix the highlighted fields', true);
+      return;
+    }
+    GA.setUser({name: document.getElementById('ckName').value, email: document.getElementById('ckEmail').value});
+    const order = GA.placeOrder();
+    if(order){
+      window.location.href = `order-confirmation.html?id=${order.id}`;
+    }
+  });
+}
+</script>
+</body>
+</html>

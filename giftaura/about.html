@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — GiftAura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .about-hero{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .about-hero img{border-radius:var(--radius-lg); box-shadow:var(--shadow); width:100%; aspect-ratio:4/3; object-fit:cover;}
+  .value-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .value-card{background:var(--white); border-radius:20px; padding:26px; box-shadow:0 12px 28px -18px rgba(46,26,51,.3);}
+  .value-card .icon{font-size:1.6rem; margin-bottom:12px;}
+  @media(max-width:840px){ .about-hero{grid-template-columns:1fr;} .value-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body data-theme="light">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="container page-head">
+    <div class="breadcrumb"><a href="index.html">Home</a> / About</div>
+    <h1>About GiftAura</h1>
+  </div>
+
+  <section style="padding-top:0;">
+    <div class="container about-hero reveal">
+      <div>
+        <span class="eyebrow">Our Story</span>
+        <h2 style="font-size:1.9rem; margin:12px 0 16px;">Gifting, done with intention</h2>
+        <p style="opacity:.8; line-height:1.8; margin-bottom:16px;">GiftAura started with a simple frustration: most gift stores optimize for speed, not sentiment. We wanted to build something different — a place where every hamper is hand-finished, every ribbon is tied on purpose, and every order feels like it was made for one specific person.</p>
+        <p style="opacity:.8; line-height:1.8;">Today we work with a small network of florists, bakers and craftspeople across India to deliver gifts that feel personal, not generic — for birthdays, weddings, festivals, and the quiet Tuesdays that deserve celebrating too.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700&q=80" alt="A curated gift hamper being wrapped">
+    </div>
+  </section>
+
+  <section style="background:var(--cream-deep);">
+    <div class="container">
+      <div class="section-head reveal"><div><span class="eyebrow">What We Stand For</span><h2>Our values</h2></div></div>
+      <div class="value-grid">
+        <div class="value-card reveal"><div class="icon">🎀</div><h3 style="font-size:1.05rem; margin-bottom:8px;">Handcrafted, not assembled</h3><p style="font-size:.88rem; opacity:.75; line-height:1.7;">Every hamper is packed and wrapped by hand — no shrink-wrapped assembly lines.</p></div>
+        <div class="value-card reveal"><div class="icon">🌱</div><h3 style="font-size:1.05rem; margin-bottom:8px;">Sourced responsibly</h3><p style="font-size:.88rem; opacity:.75; line-height:1.7;">We partner with local growers and makers, and use recyclable packaging wherever possible.</p></div>
+        <div class="value-card reveal"><div class="icon">💬</div><h3 style="font-size:1.05rem; margin-bottom:8px;">Real support, real people</h3><p style="font-size:.88rem; opacity:.75; line-height:1.7;">Questions about an order go to an actual human, not a chatbot loop.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>GA.init('about.html');</script>
+</body>
+</html>

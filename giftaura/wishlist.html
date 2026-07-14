@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Wishlist — GiftAura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-theme="light">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="container page-head">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Wishlist</div>
+    <h1>Your Wishlist</h1>
+  </div>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="prod-grid" id="wishGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+GA.init('wishlist.html');
+
+function renderWishlist(){
+  const ids = GA.getWishlist();
+  const products = ids.map(id=>GA.findProduct(id)).filter(Boolean);
+  const grid = document.getElementById('wishGrid');
+
+  if(products.length===0){
+    grid.parentElement.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.5-9.3-9A5 5 0 0112 6a5 5 0 019.3 5c-2.3 4.5-9.3 9-9.3 9z" stroke="var(--ink)" stroke-width="1.5"/></svg>
+        <p>Nothing saved yet. Tap the heart on any product to keep it here.</p>
+        <a href="shop.html" class="btn btn-gold">Browse Gifts</a>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = products.map(p=>`
+    <div class="prod-card">
+      <a href="product.html?id=${p.id}" class="prod-media">
+        <img src="${GA.unsplash(p.img,500)}" alt="${p.name}" loading="lazy">
+        ${p.badge?`<span class="badge">${p.badge}</span>`:''}
+      </a>
+      <button class="wish-btn active" onclick="GA.toggleWishlist('${p.id}'); renderWishlist();">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9.3-9A5 5 0 0112 6a5 5 0 019.3 5c-2.3 4.5-9.3 9-9.3 9z"/></svg>
+      </button>
+      <a href="product.html?id=${p.id}" class="quick-view">Quick View</a>
+      <div class="prod-info">
+        <div class="prod-cat">${p.cat}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="stars">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)}</div>
+        <div class="price-row">
+          <div class="price">₹${p.price.toLocaleString('en-IN')}</div>
+          <button class="add-btn" onclick="GA.addToCart('${p.id}',1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4A2 2 0 009.36 18h7.3a2 2 0 001.96-1.6L20 8H6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="21" r="1.2" fill="#fff"/><circle cx="17" cy="21" r="1.2" fill="#fff"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderWishlist();
+</script>
+</body>
+</html>

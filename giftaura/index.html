@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiftAura — Making Every Moment Special</title>
+<meta name="description" content="GiftAura is a premium gift store for every occasion — birthdays, anniversaries, weddings, festivals and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-theme="light">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Premium Gifting, Since Every Occasion</span>
+        <h1>Find the <em>Perfect Gift</em> for Every Moment That Matters</h1>
+        <p class="lead">Hand-finished hampers, fresh flowers, and keepsakes wrapped in gold ribbon — curated for birthdays, anniversaries, festivals, and the days worth remembering.</p>
+        <div class="hero-ctas">
+          <a href="shop.html" class="btn btn-gold">Shop Now</a>
+          <a href="#categories" class="btn btn-outline">Explore Collections</a>
+        </div>
+        <div class="stat-row">
+          <div><strong>1,200+</strong><span>Curated gifts</span></div>
+          <div><strong>60k+</strong><span>Happy recipients</span></div>
+          <div><strong>4.9★</strong><span>Average rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=900&q=80" alt="Luxury wrapped gift box with gold ribbon and fresh roses">
+          <div class="glass-tag">🎁 Handwrapped in silk ribbon</div>
+        </div>
+        <div class="bow-badge">Free Gift Wrap</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon-divider">
+    <svg viewBox="0 0 1200 56" preserveAspectRatio="none"><path d="M0 28 C 200 0, 400 56, 600 28 C 800 0, 1000 56, 1200 28" stroke="var(--gold)" stroke-width="3" fill="none" opacity="0.55"/></svg>
+  </div>
+
+  <section id="categories">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Shop by Category</span><h2>Every occasion, one destination</h2></div>
+        <a href="shop.html" class="view-all">View all categories →</a>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section style="background:var(--cream-deep);">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Who's it for?</span><h2>Shop by recipient</h2></div>
+      </div>
+      <div class="recipient-row" id="recipientRow"></div>
+    </div>
+  </section>
+
+  <section id="featured">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Best Sellers</span><h2>Featured gifts, loved on repeat</h2></div>
+        <a href="shop.html" class="view-all">View all products →</a>
+      </div>
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="festival-band reveal">
+        <span class="eyebrow" style="color:var(--gold-light);">Limited Time</span>
+        <h2 style="margin-top:10px;">Festival Collection</h2>
+        <div class="festival-grid" id="festivalGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--cream-deep);">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Kind Words</span><h2>What our customers say</h2></div>
+      </div>
+      <div class="test-grid" id="testGrid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">@giftaura</span><h2>From our gifting community</h2></div>
+      </div>
+      <div class="insta-strip" id="instaStrip"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="newsletter reveal">
+        <span class="eyebrow">Stay Wrapped In</span>
+        <h2>Get gifting ideas &amp; early access to sales</h2>
+        <p>One email a week — occasion reminders, new arrivals, and 10% off your first order.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="you@example.com" required id="newsletterEmail">
+          <button type="submit" class="btn btn-gold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+GA.init('index.html');
+
+document.getElementById('catGrid').innerHTML = GA.CATEGORIES.map(c=>`
+  <a href="shop.html?cat=${encodeURIComponent(c.name)}" class="cat-card">
+    <img src="${GA.unsplash(c.img,400)}" alt="${c.name} gifts" loading="lazy">
+    <div class="cat-overlay"></div>
+    <div class="ribbon-v"></div>
+    <div class="ribbon-h"></div>
+    <svg class="bow" viewBox="0 0 24 24" fill="none"><path d="M12 7c-2 0-4-1.5-4-3.5S9.5 1 12 1s4 1.5 4 2.5S14 7 12 7z" fill="var(--gold-light)"/><circle cx="12" cy="7" r="2" fill="var(--gold)"/></svg>
+    <div class="cat-label">${c.name}</div>
+  </a>
+`).join('');
+
+document.getElementById('recipientRow').innerHTML = GA.RECIPIENTS.map(r=>`
+  <a href="shop.html" class="recipient-chip">
+    <div class="circle"><img src="${GA.unsplash(r.img,200)}" alt="Gifts for ${r.name}" loading="lazy"></div>
+    <span>${r.name}</span>
+  </a>
+`).join('');
+
+function renderProductCard(p){
+  const wished = GA.isWishlisted(p.id);
+  return `
+  <div class="prod-card">
+    <a href="product.html?id=${p.id}" class="prod-media">
+      <img src="${GA.unsplash(p.img,500)}" alt="${p.name}" loading="lazy">
+      ${p.badge?`<span class="badge">${p.badge}</span>`:''}
+    </a>
+    <button class="wish-btn ${wished?'active':''}" onclick="GA.toggleWishlist('${p.id}'); this.classList.toggle('active');">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9.3-9A5 5 0 0112 6a5 5 0 019.3 5c-2.3 4.5-9.3 9-9.3 9z"/></svg>
+    </button>
+    <a href="product.html?id=${p.id}" class="quick-view">Quick View</a>
+    <div class="prod-info">
+      <div class="prod-cat">${p.cat}</div>
+      <div class="prod-name">${p.name}</div>
+      <div class="stars">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)}</div>
+      <div class="price-row">
+        <div class="price">${p.was?`<span class="was">₹${p.was.toLocaleString('en-IN')}</span>`:''}₹${p.price.toLocaleString('en-IN')}</div>
+        <button class="add-btn" title="Add to cart" onclick="GA.addToCart('${p.id}',1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4A2 2 0 009.36 18h7.3a2 2 0 001.96-1.6L20 8H6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="21" r="1.2" fill="#fff"/><circle cx="17" cy="21" r="1.2" fill="#fff"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('prodGrid').innerHTML = GA.PRODUCTS.slice(0,8).map(renderProductCard).join('');
+
+document.getElementById('festivalGrid').innerHTML = GA.FESTIVALS.map(f=>`
+  <div class="festival-card">
+    <img src="${GA.unsplash(f.img,200)}" alt="${f.name}" loading="lazy">
+    <div><h4>${f.name}</h4><p>${f.desc}</p></div>
+  </div>
+`).join('');
+
+document.getElementById('testGrid').innerHTML = GA.TESTIMONIALS.map(t=>`
+  <div class="test-card">
+    <div class="test-quote">"</div>
+    <p class="body-text">${t.text}</p>
+    <div class="test-person">
+      <img src="${GA.unsplash(t.img,120)}" alt="${t.name}" loading="lazy">
+      <div><strong>${t.name}</strong><span>${t.role}</span></div>
+    </div>
+  </div>
+`).join('');
+
+document.getElementById('instaStrip').innerHTML = GA.PRODUCTS.slice(0,6).map(p=>`
+  <a href="product.html?id=${p.id}"><img src="${GA.unsplash(p.img,300)}" alt="Instagram gift photo" loading="lazy"></a>
+`).join('');
+
+document.getElementById('newsletterForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  GA.toast('Subscribed! Check your inbox for 10% off.');
+  e.target.reset();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — GiftAura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-theme="light">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="container page-head">
+    <div class="breadcrumb"><a href="index.html">Home</a> / My Account</div>
+    <h1>My Account</h1>
+  </div>
+
+  <section style="padding-top:0;" id="accountSection"></section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+GA.init('account.html');
+
+const user = GA.getUser();
+const section = document.getElementById('accountSection');
+
+if(!user){
+  section.innerHTML = `
+    <div class="container">
+      <div class="empty-state">
+        <p>You're not logged in yet.</p>
+        <a href="login.html" class="btn btn-gold">Log In</a>
+      </div>
+    </div>`;
+} else {
+  const orders = GA.getOrders();
+  const statusClass = { processing:'processing', transit:'transit', delivered:'delivered' };
+  section.innerHTML = `
+    <div class="container account-layout">
+      <aside class="account-nav">
+        <a href="#" class="active">Overview</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="cart.html">Cart</a>
+        <a href="#" id="logoutLink">Log Out</a>
+      </aside>
+      <div>
+        <div class="summary-card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:14px;">Profile</h3>
+          <p style="margin-bottom:6px;"><strong>${user.name}</strong></p>
+          <p style="opacity:.7; font-size:.9rem;">${user.email}</p>
+        </div>
+        <h3 style="margin-bottom:16px;">Order History</h3>
+        ${orders.length===0 ? `<p style="opacity:.7;">No orders yet — once you check out, your orders will appear here.</p>` :
+          orders.map(o=>`
+            <div class="order-card">
+              <div>
+                <strong>${o.id}</strong>
+                <div style="font-size:.8rem; opacity:.6;">${o.date} · ${o.items.length} item${o.items.length===1?'':'s'}</div>
+              </div>
+              <div style="font-weight:600;">₹${o.total.toLocaleString('en-IN')}</div>
+              <span class="status-pill ${statusClass[o.status]||'processing'}">${o.status}</span>
+            </div>
+          `).join('')}
+      </div>
+    </div>`;
+
+  document.getElementById('logoutLink').addEventListener('click', (e)=>{
+    e.preventDefault();
+    GA.logout();
+    window.location.href = 'index.html';
+  });
+}
+</script>
+</body>
+</html>
